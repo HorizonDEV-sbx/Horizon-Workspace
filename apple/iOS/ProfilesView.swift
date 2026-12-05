@@ -19,8 +19,8 @@ struct ProfilesView: View {
                                     HStack {
                                         Image(systemName: p.symbol ?? "square.grid.2x2.fill").foregroundStyle(Color.hzAccent).frame(width: 28)
                                         VStack(alignment: .leading) {
-                                            Text(p.name).foregroundStyle(.primary)
-                                            Text("\(p.items.count) azioni").font(.caption).foregroundStyle(.secondary)
+                                            Text(p.name).foregroundStyle(Color.primary)
+                                            Text("\(p.items.count) azioni").font(.caption).foregroundStyle(Color.secondary)
                                         }
                                         Spacer()
                                         if p.id == cat.active_profile {
@@ -152,7 +152,7 @@ struct ActionPicker: View {
                     Section(g) {
                         ForEach(groups[g] ?? []) { a in
                             Button { pick(a.id); dismiss() } label: {
-                                Label(a.label, systemImage: a.symbol).foregroundStyle(.primary)
+                                Label { Text(a.label).foregroundStyle(Color.primary) } icon: { Image(systemName: a.symbol).foregroundStyle(Color.hzAccent) }
                             }
                         }
                     }

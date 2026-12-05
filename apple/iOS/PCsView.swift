@@ -79,7 +79,7 @@ struct AddPCView: View {
                             .multilineTextAlignment(.center)
                             .onChange(of: code) { _, v in code = String(v.filter(\.isNumber).prefix(6)) }
                             .disabled(phase != "")
-                    } header: { Text(t.name) } footer: { Text("\(t.addr):\(t.port)") }
+                    } header: { Text(t.name) } footer: { Text(verbatim: "\(t.addr):\(t.port)") }
                     Section {
                         if phase == "waiting" {
                             Label("Approva «\(model.deviceName)» sul PC…", systemImage: "hourglass")
