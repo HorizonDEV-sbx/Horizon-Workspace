@@ -16,8 +16,9 @@ final class WatchSync: NSObject, WCSessionDelegate {
     }
 
     func push(_ d: StoreData) {
+        // isWatchAppInstalled non basta: a volte è falso finché l'app dell'orologio non parte la prima volta
         guard WCSession.isSupported(), WCSession.default.activationState == .activated,
-              WCSession.default.isPaired, WCSession.default.isWatchAppInstalled else { return }
+              WCSession.default.isPaired else { return }
         var copy = d
         copy.last = nil
         guard let data = StoreFile.encode(copy) else { return }
@@ -31,6 +32,8 @@ final class WatchSync: NSObject, WCSessionDelegate {
     func sessionDidBecomeInactive(_ session: WCSession) {}
     func sessionDidDeactivate(_ session: WCSession) { WCSession.default.activate() }
     func sessionWatchStateDidChange(_ session: WCSession) { push(StoreFile.load()) }
+    /// L'app dell'orologio si è aperta: le mandiamo subito i dati più recenti.
+    func sessionReachabilityDidChange(_ session: WCSession) { if session.isReachable { push(StoreFile.load()) } }
 
     /// L'orologio chiede di eseguire un'azione o cambiare profilo, oppure i dati aggiornati.
     func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {

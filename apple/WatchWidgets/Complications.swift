@@ -36,7 +36,7 @@ struct ActionProvider: AppIntentTimelineProvider {
         let all = ActionQuery.all()
         let active = ProfileSnapshot.resolve(nil)?.buttons.map(\.id) ?? []
         let ordered = active.compactMap { id in all.first { $0.id == id } } + all.filter { !active.contains($0.id) }
-        return ordered.prefix(12).map { AppIntentRecommendation(intent: ActionWidgetIntent(action: $0), description: "\($0.name)") }
+        return ordered.prefix(12).map { AppIntentRecommendation(intent: ActionWidgetIntent(action: $0), description: String($0.name)) }
     }
 }
 
@@ -93,8 +93,8 @@ struct ProfileProvider: AppIntentTimelineProvider {
                  policy: .after(.now.addingTimeInterval(30 * 60)))
     }
     func recommendations() -> [AppIntentRecommendation<ProfileWidgetIntent>] {
-        [AppIntentRecommendation(intent: ProfileWidgetIntent(profile: nil), description: "Profilo attivo")]
-            + ProfileQuery.all().prefix(8).map { AppIntentRecommendation(intent: ProfileWidgetIntent(profile: $0), description: "\($0.name)") }
+        [AppIntentRecommendation(intent: ProfileWidgetIntent(profile: nil), description: String("Profilo attivo"))]
+            + ProfileQuery.all().prefix(8).map { AppIntentRecommendation(intent: ProfileWidgetIntent(profile: $0), description: String($0.name)) }
     }
 }
 

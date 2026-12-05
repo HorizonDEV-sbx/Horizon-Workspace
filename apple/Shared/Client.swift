@@ -350,7 +350,11 @@ enum Actions {
         do {
             try await PCClient.setActive(pc, profile: profile, account: d.account)
             StoreFile.update { s in
-                if let i = s.pcs.firstIndex(where: { $0.id == pcId }) { s.pcs[i].catalog?.active_profile = profile }
+                if let i = s.pcs.firstIndex(where: { $0.id == pcId }) {
+                    s.pcs[i].catalog?.active_profile = profile
+                    s.pcs[i].catalog?.revision += 1      // come fa il PC: così una copia più vecchia non vince
+                    s.pcs[i].updated = Date()
+                }
             }
             let name = pc.catalog?.profiles.first { $0.id == profile }?.name ?? profile
             return save(LastResult(text: "Profilo \(name)", ok: true, date: Date()))

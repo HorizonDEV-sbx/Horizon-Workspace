@@ -106,7 +106,19 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
 
     nonisolated func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
         let ctx = session.receivedApplicationContext
-        Task { @MainActor in self.apply(ctx) }
+        Task { @MainActor in
+            self.apply(ctx)
+            await self.syncIfEmpty()
+        }
+    }
+
+    nonisolated func sessionReachabilityDidChange(_ session: WCSession) {
+        Task { @MainActor in await self.syncIfEmpty() }
+    }
+
+    /// Prima apertura (o dati persi): chiediamo all'iPhone di mandarci PC e chiavi.
+    private func syncIfEmpty() async {
+        if store.pcs.isEmpty { _ = await askPhone(["sync": true]) }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext ctx: [String: Any]) {
@@ -119,22 +131,39 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
         dec.dateDecodingStrategy = .secondsSince1970
         guard var d = try? dec.decode(StoreData.self, from: data) else { return }
         d.last = store.data.last
+        // i dati dell'iPhone possono essere più vecchi di quelli dell'orologio (es. profilo cambiato da qui):
+        // per ogni PC teniamo il catalogo con la revisione più alta
+        for i in d.pcs.indices {
+            if let mine = store.data.pcs.first(where: { $0.id == d.pcs[i].id }),
+               (mine.catalog?.revision ?? 0) > (d.pcs[i].catalog?.revision ?? 0) {
+                d.pcs[i].catalog = mine.catalog
+                d.pcs[i].status = mine.status
+                d.pcs[i].updated = mine.updated
+            }
+        }
         if let sel = store.data.selectedPC, d.pcs.contains(where: { $0.id == sel }) { d.selectedPC = sel }
         store.replace(d)
+        // le complicazioni propongono le azioni del catalogo: watchOS le legge una volta e le tiene,
+        // quindi quando arrivano dati nuovi gli chiediamo di rileggerle
+        WidgetCenter.shared.invalidateConfigurationRecommendations()
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
+
+enum WatchRoute: Hashable { case profiles, pcs }
 
 struct WatchHome: View {
     @EnvironmentObject var model: WatchModel
     @EnvironmentObject var store: Store
+    @State private var path: [WatchRoute] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             if let pc = store.selected {
                 ScrollView {
                     VStack(spacing: 8) {
                         if let prof = pc.activeProfile {
-                            NavigationLink { ProfilePicker(pc: pc) } label: {
+                            NavigationLink(value: WatchRoute.profiles) {
                                 Label(prof.name, systemImage: prof.symbol ?? "square.grid.2x2.fill")
                                     .frame(maxWidth: .infinity)
                             }
@@ -158,11 +187,17 @@ struct WatchHome: View {
                             Text("Nessun profilo su questo PC").foregroundStyle(.secondary)
                         }
                         if store.pcs.count > 1 {
-                            NavigationLink { PCPicker() } label: { Label("Cambia PC", systemImage: "desktopcomputer") }
+                            NavigationLink(value: WatchRoute.pcs) { Label("Cambia PC", systemImage: "desktopcomputer") }
                         }
                     }
                 }
                 .navigationTitle(pc.name)
+                .navigationDestination(for: WatchRoute.self) { r in
+                    switch r {
+                    case .profiles: ProfilePicker(pcId: pc.id)
+                    case .pcs: PCPicker()
+                    }
+                }
                 .overlay(alignment: .bottom) {
                     if let m = model.message {
                         Text(m.text).font(.footnote).padding(8).frame(maxWidth: .infinity)
@@ -189,16 +224,23 @@ struct WatchHome: View {
 
 struct ProfilePicker: View {
     @EnvironmentObject var model: WatchModel
+    @EnvironmentObject var store: Store
     @Environment(\.dismiss) private var dismiss
-    let pc: PCRecord
+    let pcId: String
 
     var body: some View {
-        List(pc.catalog?.profiles ?? []) { p in
+        let pc = store.pcs.first { $0.id == pcId }
+        List(pc?.catalog?.profiles ?? []) { p in
             Button {
-                Task { await model.setProfile(pc.id, p.id) }
+                // prima si torna indietro, poi si cambia profilo: cambiare la pagina sotto mentre
+                // si chiude questa lasciava l'orologio con il titolo sbagliato
                 dismiss()
+                Task {
+                    try? await Task.sleep(nanoseconds: 400_000_000)
+                    await model.setProfile(pcId, p.id)
+                }
             } label: {
-                Label(p.name, systemImage: p.id == pc.activeProfile?.id ? "checkmark.circle.fill" : (p.symbol ?? "circle"))
+                Label(p.name, systemImage: p.id == pc?.activeProfile?.id ? "checkmark.circle.fill" : (p.symbol ?? "circle"))
             }
         }
         .navigationTitle("Profili")
