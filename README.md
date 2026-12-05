@@ -101,6 +101,8 @@ Il database contiene email, password cifrate (PBKDF2-SHA256), dispositivi e cata
 - Prova completa senza iPhone (agente in modalità demo + server + abbinamento, firme, account, inoltro):
   in Horizon-OS `python3 tests/workspace-test.py` (`--keep` lascia acceso tutto per provare i simulatori:
   nell'app aggiungi il PC con l'indirizzo `127.0.0.1:47910`).
+- Codice di rete delle app (`apple/Shared/`) provato su macOS contro lo stesso servizio:
+  vedi le istruzioni in `apple/tools/client-test/main.swift`.
 - Compilare senza firma: `xcodebuild -project apple/HorizonWorkspace.xcodeproj -scheme HorizonWorkspace -destination 'generic/platform=iOS Simulator' build`
 - Il progetto Xcode usa cartelle sincronizzate: i file nuovi in `Shared/`, `iOS/`, `iOSWidgets/`, `Watch/`,
   `WatchWidgets/` entrano da soli nei target giusti. `apple/tools/genproj.py` rigenera il progetto.
