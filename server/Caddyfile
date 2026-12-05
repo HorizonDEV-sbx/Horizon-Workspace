@@ -1,0 +1,3 @@
+account.esempio.it {
+	reverse_proxy account:8080
+}

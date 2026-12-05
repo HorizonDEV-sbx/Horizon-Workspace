@@ -1,0 +1,7 @@
+// Horizon Workspace: impostazioni da cambiare per firmare con il proprio account Apple.
+// Se Xcode dice che l'identificatore o il gruppo è già usato, cambia questi due valori
+// (es. com.tuonome.horizonworkspace e group.com.tuonome.horizonworkspace) e rigenera.
+HZ_BUNDLE_PREFIX = org.horizon.workspace
+HZ_APP_GROUP = group.org.horizon.workspace
+// Il tuo Team (Xcode → Signing & Capabilities lo scrive anche qui), es. ABCDE12345
+DEVELOPMENT_TEAM =

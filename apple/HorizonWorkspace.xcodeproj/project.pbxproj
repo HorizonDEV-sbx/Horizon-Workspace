@@ -1,0 +1,115 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5A570000000000000000001E /* HorizonWorkspaceWidgets.appex */ = {isa = PBXBuildFile; fileRef = 5A5700000000000000000009; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5A5700000000000000000022 /* HorizonWorkspaceWatch.app */ = {isa = PBXBuildFile; fileRef = 5A570000000000000000000A; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5A5700000000000000000032 /* HorizonWorkspaceWatchWidgets.appex */ = {isa = PBXBuildFile; fileRef = 5A570000000000000000000B; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5A5700000000000000000020 = {isa = PBXContainerItemProxy; containerPortal = 5A5700000000000000000001; proxyType = 1; remoteGlobalIDString = 5A5700000000000000000015; remoteInfo = HorizonWorkspaceWidgets; };
+		5A5700000000000000000024 = {isa = PBXContainerItemProxy; containerPortal = 5A5700000000000000000001; proxyType = 1; remoteGlobalIDString = 5A5700000000000000000016; remoteInfo = HorizonWorkspaceWatch; };
+		5A5700000000000000000034 = {isa = PBXContainerItemProxy; containerPortal = 5A5700000000000000000001; proxyType = 1; remoteGlobalIDString = 5A5700000000000000000017; remoteInfo = HorizonWorkspaceWatchWidgets; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5A570000000000000000001F /* Embed Foundation Extensions */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (5A570000000000000000001E); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		5A5700000000000000000023 /* Embed Watch Content */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = "$(CONTENTS_FOLDER_PATH)/Watch"; dstSubfolderSpec = 16; files = (5A5700000000000000000022); name = "Embed Watch Content"; runOnlyForDeploymentPostprocessing = 0; };
+		5A5700000000000000000033 /* Embed Foundation Extensions */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (5A5700000000000000000032); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		5A5700000000000000000002 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		5A5700000000000000000003 /* iOS-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = iOS-Info.plist; sourceTree = "<group>"; };
+		5A5700000000000000000004 /* Watch-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Watch-Info.plist; sourceTree = "<group>"; };
+		5A5700000000000000000005 /* Widgets-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Widgets-Info.plist; sourceTree = "<group>"; };
+		5A5700000000000000000006 /* WatchWidgets-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = WatchWidgets-Info.plist; sourceTree = "<group>"; };
+		5A5700000000000000000007 /* AppGroup.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AppGroup.entitlements; sourceTree = "<group>"; };
+		5A5700000000000000000008 /* HorizonWorkspace.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HorizonWorkspace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A5700000000000000000009 /* HorizonWorkspaceWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HorizonWorkspaceWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A570000000000000000000A /* HorizonWorkspaceWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HorizonWorkspaceWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A570000000000000000000B /* HorizonWorkspaceWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HorizonWorkspaceWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5A570000000000000000000C /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
+		5A570000000000000000000D /* iOS */ = {isa = PBXFileSystemSynchronizedRootGroup; path = iOS; sourceTree = "<group>"; };
+		5A570000000000000000000E /* iOSWidgets */ = {isa = PBXFileSystemSynchronizedRootGroup; path = iOSWidgets; sourceTree = "<group>"; };
+		5A570000000000000000000F /* Watch */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Watch; sourceTree = "<group>"; };
+		5A5700000000000000000010 /* WatchWidgets */ = {isa = PBXFileSystemSynchronizedRootGroup; path = WatchWidgets; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5A570000000000000000001C /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		5A570000000000000000002A /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		5A5700000000000000000030 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		5A570000000000000000003A /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5A5700000000000000000011 /* Config */ = {isa = PBXGroup; children = (5A5700000000000000000002, 5A5700000000000000000007, 5A5700000000000000000003, 5A5700000000000000000004, 5A5700000000000000000005, 5A5700000000000000000006); path = Config; sourceTree = "<group>"; };
+		5A5700000000000000000012 /* Products */ = {isa = PBXGroup; children = (5A5700000000000000000008, 5A5700000000000000000009, 5A570000000000000000000A, 5A570000000000000000000B); name = Products; sourceTree = "<group>"; };
+		5A5700000000000000000013 = {isa = PBXGroup; children = (5A570000000000000000000C, 5A570000000000000000000D, 5A570000000000000000000E, 5A570000000000000000000F, 5A5700000000000000000010, 5A5700000000000000000011, 5A5700000000000000000012); sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A5700000000000000000014 /* HorizonWorkspace */ = {isa = PBXNativeTarget; buildConfigurationList = 5A570000000000000000001A; buildPhases = (5A570000000000000000001B, 5A570000000000000000001C, 5A570000000000000000001D, 5A570000000000000000001F, 5A5700000000000000000023); buildRules = (); dependencies = (5A5700000000000000000021, 5A5700000000000000000025); fileSystemSynchronizedGroups = (5A570000000000000000000C, 5A570000000000000000000D); name = HorizonWorkspace; productName = HorizonWorkspace; productReference = 5A5700000000000000000008; productType = "com.apple.product-type.application"; };
+		5A5700000000000000000015 /* HorizonWorkspaceWidgets */ = {isa = PBXNativeTarget; buildConfigurationList = 5A5700000000000000000028; buildPhases = (5A5700000000000000000029, 5A570000000000000000002A, 5A570000000000000000002B); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (5A570000000000000000000C, 5A570000000000000000000E); name = HorizonWorkspaceWidgets; productName = HorizonWorkspaceWidgets; productReference = 5A5700000000000000000009; productType = "com.apple.product-type.app-extension"; };
+		5A5700000000000000000016 /* HorizonWorkspaceWatch */ = {isa = PBXNativeTarget; buildConfigurationList = 5A570000000000000000002E; buildPhases = (5A570000000000000000002F, 5A5700000000000000000030, 5A5700000000000000000031, 5A5700000000000000000033); buildRules = (); dependencies = (5A5700000000000000000035); fileSystemSynchronizedGroups = (5A570000000000000000000C, 5A570000000000000000000F); name = HorizonWorkspaceWatch; productName = HorizonWorkspaceWatch; productReference = 5A570000000000000000000A; productType = "com.apple.product-type.application"; };
+		5A5700000000000000000017 /* HorizonWorkspaceWatchWidgets */ = {isa = PBXNativeTarget; buildConfigurationList = 5A5700000000000000000038; buildPhases = (5A5700000000000000000039, 5A570000000000000000003A, 5A570000000000000000003B); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (5A570000000000000000000C, 5A5700000000000000000010); name = HorizonWorkspaceWatchWidgets; productName = HorizonWorkspaceWatchWidgets; productReference = 5A570000000000000000000B; productType = "com.apple.product-type.app-extension"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A5700000000000000000001 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2700; LastUpgradeCheck = 2700; }; buildConfigurationList = 5A570000000000000000003E; developmentRegion = it; hasScannedForEncodings = 0; knownRegions = (it, en, Base, ); mainGroup = 5A5700000000000000000013; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = 5A5700000000000000000012; projectDirPath = ""; projectRoot = ""; targets = (5A5700000000000000000014, 5A5700000000000000000015, 5A5700000000000000000016, 5A5700000000000000000017); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5A570000000000000000001D /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		5A570000000000000000002B /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		5A5700000000000000000031 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		5A570000000000000000003B /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5A570000000000000000001B /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		5A5700000000000000000029 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		5A570000000000000000002F /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		5A5700000000000000000039 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5A5700000000000000000021 = {isa = PBXTargetDependency; target = 5A5700000000000000000015; targetProxy = 5A5700000000000000000020; };
+		5A5700000000000000000025 = {isa = PBXTargetDependency; target = 5A5700000000000000000016; targetProxy = 5A5700000000000000000024; };
+		5A5700000000000000000035 = {isa = PBXTargetDependency; target = 5A5700000000000000000017; targetProxy = 5A5700000000000000000034; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5A5700000000000000000018 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-"; "CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/iOS-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Horizon Workspace"; INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Horizon Workspace cerca i PC con Horizon OS nella tua rete Wi-Fi e li comanda."; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(HZ_BUNDLE_PREFIX)"; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		5A5700000000000000000019 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-"; "CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/iOS-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Horizon Workspace"; INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Horizon Workspace cerca i PC con Horizon OS nella tua rete Wi-Fi e li comanda."; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(HZ_BUNDLE_PREFIX)"; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		5A5700000000000000000026 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-"; "CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-"; CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/Widgets-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Horizon Workspace"; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(HZ_BUNDLE_PREFIX).widgets"; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		5A5700000000000000000027 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-"; "CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-"; CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/Widgets-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Horizon Workspace"; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(HZ_BUNDLE_PREFIX).widgets"; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		5A570000000000000000002C /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-"; "CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/Watch-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Horizon Workspace"; INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(HZ_BUNDLE_PREFIX)"; INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(HZ_BUNDLE_PREFIX).watchkitapp"; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "watchos watchsimulator"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 10.0; }; name = Debug; };
+		5A570000000000000000002D /* Release */ = {isa = XCBuildConfiguration; buildSettings = { "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-"; "CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/Watch-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Horizon Workspace"; INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(HZ_BUNDLE_PREFIX)"; INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(HZ_BUNDLE_PREFIX).watchkitapp"; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "watchos watchsimulator"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 10.0; }; name = Release; };
+		5A5700000000000000000036 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-"; "CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-"; CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/WatchWidgets-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Horizon Workspace"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(HZ_BUNDLE_PREFIX).watchkitapp.widgets"; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "watchos watchsimulator"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 10.0; }; name = Debug; };
+		5A5700000000000000000037 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-"; "CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-"; CODE_SIGN_ENTITLEMENTS = Config/AppGroup.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/WatchWidgets-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Horizon Workspace"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = "$(HZ_BUNDLE_PREFIX).watchkitapp.widgets"; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "watchos watchsimulator"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 10.0; }; name = Release; };
+		5A570000000000000000003C /* Debug */ = {isa = XCBuildConfiguration; baseConfigurationReference = 5A5700000000000000000002; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; ENABLE_STRICT_OBJC_MSGSEND = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_NO_COMMON_BLOCKS = YES; LOCALIZATION_PREFERS_STRING_CATALOGS = YES; ONLY_ACTIVE_ARCH = YES; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; }; name = Debug; };
+		5A570000000000000000003D /* Release */ = {isa = XCBuildConfiguration; baseConfigurationReference = 5A5700000000000000000002; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; ENABLE_STRICT_OBJC_MSGSEND = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_NO_COMMON_BLOCKS = YES; LOCALIZATION_PREFERS_STRING_CATALOGS = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5A570000000000000000001A = {isa = XCConfigurationList; buildConfigurations = (5A5700000000000000000018, 5A5700000000000000000019); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		5A5700000000000000000028 = {isa = XCConfigurationList; buildConfigurations = (5A5700000000000000000026, 5A5700000000000000000027); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		5A570000000000000000002E = {isa = XCConfigurationList; buildConfigurations = (5A570000000000000000002C, 5A570000000000000000002D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		5A5700000000000000000038 = {isa = XCConfigurationList; buildConfigurations = (5A5700000000000000000036, 5A5700000000000000000037); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		5A570000000000000000003E = {isa = XCConfigurationList; buildConfigurations = (5A570000000000000000003C, 5A570000000000000000003D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 5A5700000000000000000001 /* Project object */;
+}

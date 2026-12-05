@@ -1,0 +1,24 @@
+# Horizon Account con HTTPS automatico (Caddy + Let's Encrypt).
+# 1. Punta un nome di dominio (es. account.tuodominio.it) all'indirizzo pubblico del server
+# 2. Scrivilo in Caddyfile al posto di account.esempio.it
+# 3. docker compose up -d
+services:
+  account:
+    build: .
+    restart: unless-stopped
+    environment:
+      HORIZON_ACCOUNT_TRUST_PROXY: "1"
+    volumes:
+      - account-data:/data
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+volumes:
+  account-data:
+  caddy-data:

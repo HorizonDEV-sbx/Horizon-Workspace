@@ -1,0 +1,18 @@
+# Senza Docker: copia horizon_account.py in /opt/horizon-account/ e questo file in /etc/systemd/system/,
+# poi: sudo systemctl enable --now horizon-account  (mettilo dietro un proxy HTTPS, es. Caddy)
+[Unit]
+Description=Horizon Account
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=horizon-account
+Environment=HORIZON_ACCOUNT_DB=/var/lib/horizon-account/horizon-account.db
+Environment=HORIZON_ACCOUNT_HOST=127.0.0.1
+Environment=HORIZON_ACCOUNT_PORT=8080
+Environment=HORIZON_ACCOUNT_TRUST_PROXY=1
+ExecStart=/usr/bin/python3 -u /opt/horizon-account/horizon_account.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
