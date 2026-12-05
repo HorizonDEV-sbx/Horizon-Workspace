@@ -11,6 +11,8 @@ Environment=HORIZON_ACCOUNT_DB=/var/lib/horizon-account/horizon-account.db
 Environment=HORIZON_ACCOUNT_HOST=127.0.0.1
 Environment=HORIZON_ACCOUNT_PORT=8080
 Environment=HORIZON_ACCOUNT_TRUST_PROXY=1
+# email di recupero: copia mail.env.example in /etc/horizon-account/mail.env (chmod 600) e compilalo
+EnvironmentFile=-/etc/horizon-account/mail.env
 ExecStart=/usr/bin/python3 -u /opt/horizon-account/horizon_account.py
 Restart=on-failure
 

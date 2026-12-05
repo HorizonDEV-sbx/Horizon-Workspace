@@ -1,13 +1,18 @@
 # Horizon Account con HTTPS automatico (Caddy + Let's Encrypt).
 # 1. Punta un nome di dominio (es. account.tuodominio.it) all'indirizzo pubblico del server
 # 2. Scrivilo in Caddyfile al posto di account.esempio.it
-# 3. docker compose up -d
+# 3. Per le email di recupero (password dell'account e Cassaforte): cp mail.env.example mail.env e compilalo
+#    (mail.env non va in git: contiene la password della casella email)
+# 4. docker compose up -d
 services:
   account:
     build: .
     restart: unless-stopped
     environment:
       HORIZON_ACCOUNT_TRUST_PROXY: "1"
+    env_file:
+      - path: mail.env
+        required: false
     volumes:
       - account-data:/data
   caddy:

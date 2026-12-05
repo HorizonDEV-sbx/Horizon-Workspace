@@ -93,8 +93,17 @@ metti davanti un proxy HTTPS (Caddy: `reverse_proxy 127.0.0.1:8080`).
 **Solo in casa, per provare**: `python3 server/horizon_account.py --port 8080` e nelle app
 `http://INDIRIZZO-DEL-COMPUTER:8080` (le app accettano `http://` solo per indirizzi della rete locale).
 
-Il database contiene email, password cifrate (PBKDF2-SHA256), dispositivi e cataloghi dei PC: fanne una copia
-(`/data/horizon-account.db` nel volume Docker). Non c'è recupero della password via email.
+**Email** (dalla 0.2.0): per la password dimenticata e il recupero della Cassaforte di Horizon OS il server
+manda un codice via email. Copia `server/mail.env.example` in `server/mail.env` (Docker) o
+`/etc/horizon-account/mail.env` (systemd) e scrivi i dati della casella SMTP. `mail.env` non va in git.
+Senza, tutto il resto funziona ma il recupero via email è spento.
+
+Lo stesso server è l'account di sistema di Horizon OS 0.3.2 (profilo, impostazioni sincronizzate, Kinect,
+Cassaforte): vedi `docs/ACCOUNT.md` in Horizon-OS. I database della 0.1.0 si aggiornano da soli all'avvio.
+
+Il database contiene email, nome e foto, password cifrate (PBKDF2-SHA256), dispositivi, cataloghi dei PC,
+impostazioni sincronizzate e metà dei segreti di recupero delle Cassaforti: fanne una copia
+(`/data/horizon-account.db` nel volume Docker).
 
 ## Per sviluppatori
 
