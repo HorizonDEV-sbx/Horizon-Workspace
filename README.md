@@ -1,13 +1,15 @@
 # Horizon Workspace
 
-Comanda il PC con [Horizon OS](https://github.com/HorizonDEV-sbx/Horizon-OS) da **iPhone** e **Apple Watch**:
-musica e volume, app e giochi Steam, blocco, sospensione, spegnimento, Horizon Kinect. Le azioni compaiono
-come pulsanti nell'app, nei **widget** della schermata Home e della schermata di blocco, nelle
-**complicazioni** dell'Apple Watch e in Comandi rapidi/Siri.
+Comanda il PC con [Horizon OS](https://github.com/HorizonDEV-sbx/Horizon-OS) da **iPhone**, **Apple Watch**,
+**telefoni Android** e **orologi Wear OS**: musica e volume, app e giochi Steam, blocco, sospensione,
+spegnimento, Horizon Kinect. Le azioni compaiono come pulsanti nell'app, nei **widget** della schermata Home,
+nelle **complicazioni** dell'Apple Watch e in Comandi rapidi/Siri, nei **riquadri delle impostazioni rapide**
+di Android e nella **Tile** di Wear OS.
 
 | Parte | Dove |
 |---|---|
 | App iPhone (iOS 17+), widget, app Apple Watch (watchOS 10+), complicazioni | `apple/` (questo repo) |
+| App Android (8.0+), widget, riquadri rapidi, app Wear OS (3+) con Tile | `android/` (questo repo), APK nelle [release](https://github.com/HorizonDEV-sbx/Horizon-Workspace/releases) |
 | Server di **Horizon Account** (lo ospiti tu) | `server/` (questo repo) |
 | Servizio e app del PC (già in Horizon OS dalla 0.3.1) | Horizon-OS `apps/workspace/` |
 
@@ -70,6 +72,33 @@ watchOS 10+ abbinato a quell'iPhone.
 rinnovano ripetendo il punto 4) e Apple permette pochi identificatori a settimana: questo progetto ne usa 4
 più un App Group. Alcuni account gratuiti non possono usare gli **App Group**: in quel caso l'app funziona
 ma i widget e le complicazioni restano vuoti. Con l'Apple Developer Program (a pagamento) la firma dura un anno.
+
+## Installare le app su Android e Wear OS
+
+Scarica dalle [release](https://github.com/HorizonDEV-sbx/Horizon-Workspace/releases):
+
+- `HorizonWorkspace-VERSIONE.apk` per il telefono (Android 8.0 o successivo). Aprilo sul telefono e consenti
+  l'installazione da quella fonte quando Android lo chiede.
+- `HorizonWorkspace-Wear-VERSIONE.apk` per l'orologio (Wear OS 3 o successivo, abbinato al telefono). Gli
+  orologi non installano APK dal browser: attiva **Opzioni sviluppatore → Debug ADB** (o Debug Wi-Fi)
+  sull'orologio e dal computer `adb install HorizonWorkspace-Wear-VERSIONE.apk`.
+
+Le due app sono firmate con la stessa chiave degli altri APK di Horizon (Horizon Kinect): gli aggiornamenti
+si installano sopra la versione precedente.
+
+Sul telefono: scheda **PC** → **Aggiungi un PC con il codice** (il PC compare da solo se è nella stessa rete),
+oppure accedi con **Horizon Account**. Poi:
+
+- **Widget**: tieni premuto sulla schermata Home → Widget → Horizon Workspace. *Profilo* mostra le azioni del
+  profilo attivo (tocca il nome per passare al profilo successivo); *Azione* è un solo pulsante, scelto quando
+  lo aggiungi.
+- **Riquadri rapidi**: scheda PC → Riquadri rapidi: scegli l'azione dei tre riquadri «Horizon» e premi
+  **Aggiungi** (Android 13+), oppure modifica la tendina e trascinali.
+- **Wear OS**: l'orologio riceve PC e chiavi dal telefono (serve Google Play Services, come per tutte le app
+  Wear OS). Prova a parlare con il PC da solo (Wi-Fi o Horizon Account) e, se non ci riesce, chiede al
+  telefono. La **Tile** mostra le prime 4 azioni del profilo attivo.
+
+Per compilarle da te vedi [android/README.md](android/README.md).
 
 ## Server di Horizon Account
 

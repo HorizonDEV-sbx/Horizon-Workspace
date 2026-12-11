@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_profile_desc">Le azioni del profilo attivo sul PC con Horizon OS</string>
+    <string name="widget_action_desc">Un pulsante per un\'azione sul PC</string>
+</resources>

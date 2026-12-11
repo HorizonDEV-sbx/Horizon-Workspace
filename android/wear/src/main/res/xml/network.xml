@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- I PC si raggiungono in rete locale con HTTP: ogni richiesta è firmata con la chiave del dispositivo. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
