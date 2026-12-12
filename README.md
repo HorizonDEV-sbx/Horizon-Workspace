@@ -105,6 +105,16 @@ Per compilarle da te vedi [android/README.md](android/README.md).
 Un solo file Python (`server/horizon_account.py`), nessuna dipendenza, database SQLite. Deve essere sempre
 acceso; per i comandi da fuori casa deve essere raggiungibile da Internet **in HTTPS**.
 
+**Installer unico per Ubuntu Server / Debian** (il modo più semplice): fa le domande e installa tutto, cioè
+il server come servizio, l'HTTPS con Caddy, l'aggiornamento del nome DuckDNS, le email di recupero e il firewall.
+Puoi rilanciarlo per aggiornare il server o cambiare le scelte; gli account restano.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/HorizonDEV-sbx/Horizon-Workspace/main/server/install-ubuntu.sh | sudo bash
+```
+
+Oppure, dal repo scaricato: `sudo bash server/install-ubuntu.sh`. Opzioni: `--help`.
+
 **Con Docker e HTTPS automatico** (serve un nome di dominio che punta al server, porte 80 e 443 aperte):
 
 ```bash
